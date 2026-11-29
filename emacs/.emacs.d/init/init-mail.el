@@ -21,6 +21,8 @@
   :config
   (define-key notmuch-search-mode-map "S"
     (my/notmuch-search-tagger "Mark thread as spam" '("+spam" "-inbox")))
+  (define-key notmuch-search-mode-map "H"
+    (my/notmuch-search-tagger "Mark thread as not spam" '("-spam" "+inbox")))
   (define-key notmuch-search-mode-map "f"
     (my/notmuch-search-tagger "Mark thread as important" '("+flagged")))
   (define-key notmuch-search-mode-map "v"
@@ -57,6 +59,8 @@
      (:name "flagged" :query "tag:flagged" :key "f" :sort-order newest-first)
      (:name "sent" :query "tag:sent" :key "t" :sort-order newest-first)
      (:name "drafts" :query "tag:draft" :key "d")
+     ;; spam is in search.exclude_tags, so only queries that name it show it
+     (:name "spam" :query "tag:spam date:30d.." :key "s" :sort-order newest-first)
      (:name "all mail" :query "*" :key "a" :sort-order newest-first)))
 
 ;;
