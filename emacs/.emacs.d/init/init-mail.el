@@ -14,10 +14,8 @@
     (notmuch-search-next-thread)))
 
 (use-package notmuch
-  :bind (("C-x m m" . @email)
-         ("C-x m s" . notmuch-search)
+  :bind (("C-x m s" . notmuch-search)
          ("C-x m n" . notmuch-mua-new-mail)
-         ("C-x m g" . @getmail)
          :map notmuch-show-mode-map
          ("C-." . browse-url-at-point))
   :config
@@ -42,7 +40,11 @@
 
 (defun @email ()
   (interactive)
+  (require 'notmuch)                    ; not autoloaded
   (notmuch-search-by-tag "inbox"))
+
+(global-set-key (kbd "C-x m m") '@email)
+(global-set-key (kbd "C-x m g") '@getmail)
 
 (setq notmuch-saved-searches
    '((:name "inbox" :query "tag:inbox and not tag:lists" :key "i" :sort-order newest-first)
