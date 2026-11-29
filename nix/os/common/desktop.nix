@@ -118,8 +118,19 @@ in
   #};
   services.fprintd.enable = true;
   security.pam.services.greetd.fprintAuth = false;
-  security.pam.services.ly.fprintAuth = false;
   security.pam.services.login.fprintAuth = true;
+  # Since nixos-26.11 ly's PAM stack just substacks `login`, so
+  # ly.fprintAuth has no effect and the greeter waits on the fingerprint
+  # reader before checking the password.  Point ly's auth at a login-like
+  # stack without fprintd instead.
+  security.pam.services.ly-auth = {
+    fprintAuth = false;
+    enableGnomeKeyring = true;
+  };
+  security.pam.services.ly.rules = {
+    auth.login.modulePath = pkgs.lib.mkForce "ly-auth";
+    password.login.modulePath = pkgs.lib.mkForce "ly-auth";
+  };
   services.displayManager = {
     # gdm.enable = true;
     # lightdm.enable = true;
