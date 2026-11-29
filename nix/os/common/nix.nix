@@ -32,6 +32,7 @@ in
     "libsoup-2.74.3"
     "python3.13-beets-2.5.1"
     "docker-28.5.2"
+    "sidequest-1.4.1"
   ];
 
   environment.systemPackages = with pkgs; [

@@ -4,7 +4,7 @@
     protontricks
     steam
     steam-run
-    # sidequest # insecure in nixos-26.11 (EOL electron 29)
+    sidequest
     scrcpy
     gamescope
 
