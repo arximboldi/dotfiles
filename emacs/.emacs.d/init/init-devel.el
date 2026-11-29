@@ -1,34 +1,33 @@
-;;; emacs config file -- Juan Pedro Bolívar Puente
+;;; emacs config file -- Juan Pedro Bolívar Puente  -*- lexical-binding: t; -*-
 
 (require 'compile)
 
 (defun @fill-mode ()
   (interactive)
   (setq fill-column 80)
-  (fci-mode))
+  (display-fill-column-indicator-mode))
 
 ;; Autocompletion
-(require 'company)
-;;(require 'company-box)
-;;(require 'company-tabnine)
+(use-package company
+  :hook (after-init . global-company-mode)
+  :config
+  ;; Trigger completion immediately.
+  (setq company-idle-delay 0)
+  (setq company-show-numbers t))
 
-;;(add-to-list 'company-backends #'company-tabnine)
-;;(add-hook 'company-mode-hook 'company-box-mode)
-(add-hook 'after-init-hook 'global-company-mode)
+(use-package lsp-mode
+  :commands lsp
+  :config
+  (add-hook 'lsp-mode-hook #'lsp-enable-which-key-integration))
 
-(require 'lsp-mode)
-(require 'dap-mode)
-
-(with-eval-after-load 'lsp-mode
-  (add-hook 'lsp-mode-hook #'lsp-enable-which-key-integration)
+(use-package dap-mode
+  :demand t
+  :after lsp-mode
+  :config
   (require 'dap-cpptools))
 
 ;;(add-hook 'c-mode-hook 'lsp)
 ;;(add-hook 'c++-mode-hook 'lsp)
-
-;; Trigger completion immediately.
-(setq company-idle-delay 0)
-(setq company-show-numbers t)
 
 ;;(setq gc-cons-threshold (* 100 1024 1024)
 ;;      read-process-output-max (* 1024 1024)
@@ -38,18 +37,31 @@
 ;;      lsp-idle-delay 0.1)
 
 ;; Documentatio
-(require 'eldoc)
 (add-hook 'after-init-hook 'global-eldoc-mode)
 
 ;; Projects
-(require 'projectile)
-(add-to-list 'projectile-project-root-files ".travis.yml")
-(add-to-list 'projectile-project-root-files ".editorconfig")
-(define-key projectile-mode-map (kbd "C-c p") 'projectile-command-map)
-(add-to-list 'projectile-globally-ignored-directories "third-party")
-(add-to-list 'projectile-globally-ignored-directories "third_party")
-(add-to-list 'projectile-globally-ignored-directories "Third_Party")
-(setq projectile-indexing-method 'alien)
+(use-package projectile
+  :demand t
+  :bind (:map projectile-mode-map
+              ("C-c p" . projectile-command-map))
+  :config
+  (add-to-list 'projectile-project-root-files ".travis.yml")
+  (add-to-list 'projectile-project-root-files ".editorconfig")
+  (add-to-list 'projectile-globally-ignored-directories "third-party")
+  (add-to-list 'projectile-globally-ignored-directories "third_party")
+  (add-to-list 'projectile-globally-ignored-directories "Third_Party")
+  (setq projectile-indexing-method 'alien)
+  (setq projectile-completion-system 'helm)
+  (projectile-mode 1))
+
+(use-package helm-projectile
+  :demand t
+  :after (helm projectile)
+  :bind (:map projectile-mode-map
+              ("C-c p s a" . helm-projectile-ag)
+              ("C-c p s s" . helm-projectile-grep))
+  :config
+  (helm-projectile-on))
 
 ;;
 ;; GIT
@@ -67,6 +79,8 @@
 ;;
 ;; Python
 ;;
+
+(use-package flycheck)
 
 (add-hook 'python-mode-hook 'flycheck-mode)
 
@@ -87,16 +101,22 @@
 (setq reftex-plug-into-AUCTeX t)
 (setq-default TeX-master nil)
 
-(with-eval-after-load 'tex
+(use-package tex
+  :ensure auctex
+  :config
   (add-to-list 'TeX-command-list
                '("Make" "make" TeX-run-compile nil t)))
 
-;; cmake-format
-(require 'reformatter)
+;; Formatters
+(use-package format-all)
+(use-package clang-format)
 
-(reformatter-define cmake-format
-  :program "cmake-format"
-  :args '("-"))
+(use-package reformatter
+  :demand t
+  :config
+  (reformatter-define cmake-format
+    :program "cmake-format"
+    :args '("-")))
 
 ;;
 ;; C++
@@ -217,8 +237,9 @@
 ;;
 ;; Bazel
 ;;
-(add-to-list 'auto-mode-alist '("\\BUILD\\'" . bazel-build-mode))
-(add-to-list 'auto-mode-alist '("\\.bazel\\'" . bazel-build-mode))
+(use-package bazel
+  :mode (("\\BUILD\\'"   . bazel-build-mode)
+         ("\\.bazel\\'" . bazel-build-mode)))
 
 ;;
 ;; QML
@@ -273,7 +294,13 @@
 ;;
 ;; Coffee
 ;;
-(require 'coffee-mode)
+(use-package coffee-mode
+  :ensure nil                           ; in lisp/
+  :mode (("\\.coffee\\'" . coffee-mode)
+         ("\\.iced\\'" . coffee-mode)
+         ("\\.litcoffee\\'" . litcoffee-mode)
+         ("\\.coffee.md\\'" . litcoffee-mode)
+         ("Cakefile\\'" . coffee-mode)))
 
 ;;
 ;; Update copyright
@@ -301,15 +328,15 @@
 ;;
 ;; Web mode
 ;;
-(require 'web-mode)
-(add-to-list 'auto-mode-alist '("\\.phtml\\'" . web-mode))
-(add-to-list 'auto-mode-alist '("\\.tpl\\.php\\'" . web-mode))
-(add-to-list 'auto-mode-alist '("\\.[agj]sp\\'" . web-mode))
-(add-to-list 'auto-mode-alist '("\\.as[cp]x\\'" . web-mode))
-(add-to-list 'auto-mode-alist '("\\.erb\\'" . web-mode))
-(add-to-list 'auto-mode-alist '("\\.mustache\\'" . web-mode))
-(add-to-list 'auto-mode-alist '("\\.djhtml\\'" . web-mode))
-(add-to-list 'auto-mode-alist '("\\.html?\\'" . web-mode))
+(use-package web-mode
+  :mode ("\\.phtml\\'"
+         "\\.tpl\\.php\\'"
+         "\\.[agj]sp\\'"
+         "\\.as[cp]x\\'"
+         "\\.erb\\'"
+         "\\.mustache\\'"
+         "\\.djhtml\\'"
+         "\\.html?\\'"))
 
 (add-hook 'php-mode-hook
           (lambda ()
@@ -318,13 +345,15 @@
             (c-set-offset 'innamespace 0)
             (setq indent-tabs-mode nil)))
 
+(use-package rainbow-delimiters
+  :hook ((prog-mode c-mode-common) . rainbow-delimiters-mode))
+
 ;;
 ;; Clojure
 ;;
 
-(require 'rainbow-delimiters)
-(add-hook 'prog-mode-hook 'rainbow-delimiters-mode)
-(add-hook 'c-mode-common-hook 'rainbow-delimiters-mode)
+(use-package clojure-mode)
+(use-package cider)
 
 (defun @cider-connect ()
   (interactive)
@@ -369,28 +398,49 @@
 ;;
 ;; Go
 ;;
-(add-to-list 'auto-mode-alist '("\\.go$" . go-mode))
+(use-package go-mode
+  :mode "\\.go\\'")
 (add-hook 'go-mode-hook 'flycheck-mode)
-(add-hook 'go-mode-hook 'go-eldoc-setup)
 (add-hook 'go-mode-hook
           (lambda ()
             (add-hook 'before-save-hook 'gofmt-before-save)
             (setq tab-width 4)
-            (setq indent-tabs-mode 0)
-            (set (make-local-variable 'company-backends) '(company-go))))
-
-(eval-after-load 'go-mode
-  '(substitute-key-definition 'go-import-add 'helm-go-package go-mode-map))
+            (setq indent-tabs-mode 0)))
 
 ;;
 ;; Gyp
 ;;
-(require 'gyp)
+(use-package gyp
+  :ensure nil                           ; in lisp/
+  :mode (("\\.gyp\\'" . gyp-mode)
+         ("\\.gypi\\'" . gyp-mode)
+         ("/\\.gclient\\'" . gyp-mode)))
 
 ;;
 ;; Nix
 ;;
-(add-to-list 'auto-mode-alist '("\\.nix\\'" . nix-mode))
+(use-package nix-mode
+  :mode "\\.nix\\'")
+
+;;
+;; Other languages, set up by their own autoloads
+;;
+(use-package cmake-mode)
+(use-package dockerfile-mode)
+(use-package elm-mode)
+(use-package geiser)
+(use-package glsl-mode)
+(use-package haskell-mode)
+(use-package jade-mode)
+(use-package kdl-mode)
+(use-package nginx-mode)
+(use-package nsis-mode)
+(use-package rust-mode)
+(use-package sass-mode)
+(use-package scss-mode)
+(use-package swift-mode)
+(use-package typescript-mode)
+(use-package yaml-mode)
 
 ;;
 ;; USDA
@@ -416,9 +466,11 @@
       (goto-char beg)
       (indent-region beg end nil))))
 
-;; markdown-preview / markdown-export: a readable page (light or dark, as the
-;; system is), with the stylesheet inlined so exported files stand alone.
-(with-eval-after-load 'markdown-mode
+(use-package markdown-mode
+  :config
+  ;; markdown-preview / markdown-export: a readable page (light or dark, as
+  ;; the system is), with the stylesheet inlined so exported files stand
+  ;; alone.
   (setq markdown-xhtml-header-content
         (concat "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
                 "<style>\n"
@@ -427,5 +479,8 @@
                    (locate-file "markdown-preview.css" load-path))
                   (buffer-string))
                 "</style>")))
+
+;; for editing markdown code blocks in their own mode (C-c ')
+(use-package edit-indirect)
 
 (provide 'init-devel)

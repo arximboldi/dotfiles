@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
@@ -72,7 +73,6 @@
  '(cua-normal-cursor-color "#657b83")
  '(cua-overwrite-cursor-color "#b58900")
  '(cua-read-only-cursor-color "#859900")
- '(custom-enabled-themes '(dracula))
  '(custom-safe-themes
    '("ea16e323f9dddd6c2b265f47be49236b45c446d78bb252e3efc242f011e6c50b"
      "0223215a464167d93b9cfef9b1cdf9b0768ab660f33b3068b647f7b12aa453a0"
@@ -289,44 +289,6 @@
      ("\\.svg\\'" "inkscape" nil)
      ("\\.\\(?:jp?g\\|png\\)\\'" "xdg-open" (file))))
  '(openwith-mode nil)
- '(package-selected-packages
-   '(adaptive-wrap ag aider apt-utils auctex babel bazel-mode biblio
-                   bibretrieve bibslurp bitlbee char-menu charmap
-                   circe clang-format cljsbuild-mode
-                   clojure-cheatsheet clojurescript-mode cmake-ide
-                   cmake-mode color-theme-sanityinc-tomorrow
-                   company-auctex company-bibtex company-go
-                   company-ycmd copilot cyberpunk-theme dap-cpptools
-                   dap-mode dedicated diminish
-                   dirtrack-buffer-name-track-mode dirtree
-                   dockerfile-mode dracula-theme dumb-jump ebib
-                   edit-indirect elm-mode elysium emms
-                   emoji-cheat-sheet-plus emojify empos ensime
-                   expand-region fill-column-indicator flycheck-ycmd
-                   format-all geiser gist git-messenger github-theme
-                   glsl-mode gnus-alias go-eldoc go-mode go-playground
-                   google-translate gptel gscholar-bibtex hackernews
-                   haskell-mode helm helm-ag helm-bibtex
-                   helm-go-package helm-lsp helm-make helm-mu
-                   helm-nixos-options helm-notmuch helm-package
-                   helm-projectile helm-smex helm-unicode helm-xref
-                   ido-ubiquitous jabber-otr jack-connect jade-mode
-                   kdl-mode lsp-mode magit-filenotify magit-gptcommit
-                   markdown-mode markdown-mode+ modern-cpp-font-lock
-                   monokai-theme multi-term multiple-cursors neotree
-                   nginx-mode nix-mode nix-update nixfmt nm notmuch
-                   notmuch-labeler nsis-mode osc parinfer
-                   phoenix-dark-mono-theme phoenix-dark-pink-theme
-                   projectile rainbow-delimiters realgud reformatter
-                   request-deferred rust-mode sass-mode scss-mode
-                   shell-toggle skeletor skewer-mode smex
-                   solarized-theme spacemacs-theme string-utils
-                   sublimity swift-mode swiper-helm tao-theme
-                   telephone-line tmsu travis twilight-bright-theme
-                   twilight-theme typescript-mode use-package
-                   visual-fill-column vline w3 wanderlust web-mode
-                   wgrep writeroom-mode xterm-color yaml-mode
-                   zeal-at-point zoom-frm zoom-window))
  '(pdf-view-midnight-colors '("#969896" . "#f8eec7"))
  '(pos-tip-background-color "#eee8d5")
  '(pos-tip-foreground-color "#586e75")

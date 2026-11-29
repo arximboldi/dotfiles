@@ -1,13 +1,8 @@
-;;; emacs config file -- Juan Pedro Bolívar Puente
+;;; emacs config file -- Juan Pedro Bolívar Puente  -*- lexical-binding: t; -*-
 
-(telephone-line-mode 1)
-
-;;
-;; Emacs default options in another file.
-;; Needs to be first thing evah!
-;;
-(setq custom-file "~/.emacs.d/custom.el")
-(load custom-file 'noerror)
+(use-package telephone-line
+  :demand t
+  :config (telephone-line-mode 1))
 
 ;;
 ;; Setup desktop mode and notify the world when emacs is ready
@@ -20,12 +15,6 @@
 
 (add-hook 'emacs-startup-hook
           (lambda () (@notify "ready!")))
-
-;;
-;; Compat for apt-utils
-;;
-(defun make-local-hook (hook)
-  nil)
 
 ;;
 ;; Term
@@ -44,9 +33,8 @@
             (and (stringp docstring)
                  (get-text-property 0 'dynamic-docstring-function docstring))))))
 
-(require 'multi-term)
-(dolist (hook (list 'term-mode-hook))
-  (add-hook hook '(lambda () (yas-minor-mode -1))))
+(use-package multi-term
+  :commands (multi-term multi-term-dedicated-toggle))
 
 (add-hook 'hack-local-variables-hook (lambda () (setq truncate-lines t)))
 
@@ -54,21 +42,23 @@
 ;; Shell
 ;;
 
-(require 'xterm-color)
-(setq comint-output-filter-functions
-      (remove 'ansi-color-process-output comint-output-filter-functions))
-(add-hook 'shell-mode-hook
-          (lambda ()
-            ;; Disable font-locking in this buffer to improve performance
-            (font-lock-mode -1)
-            ;; Prevent font-locking from being re-enabled in this buffer
-            (make-local-variable 'font-lock-function)
-            (setq font-lock-function (lambda (_) nil))
-            (add-hook 'comint-preoutput-filter-functions 'xterm-color-filter nil t)))
-(setq compilation-environment '("TERM=xterm-256color"))
-(defun my/advice-compilation-filter (f proc string)
-  (funcall f proc (xterm-color-filter string)))
-(advice-add 'compilation-filter :around #'my/advice-compilation-filter)
+(use-package xterm-color
+  :commands xterm-color-filter
+  :init
+  (setq comint-output-filter-functions
+        (remove 'ansi-color-process-output comint-output-filter-functions))
+  (add-hook 'shell-mode-hook
+            (lambda ()
+              ;; Disable font-locking in this buffer to improve performance
+              (font-lock-mode -1)
+              ;; Prevent font-locking from being re-enabled in this buffer
+              (make-local-variable 'font-lock-function)
+              (setq font-lock-function (lambda (_) nil))
+              (add-hook 'comint-preoutput-filter-functions 'xterm-color-filter nil t)))
+  (setq compilation-environment '("TERM=xterm-256color"))
+  (defun my/advice-compilation-filter (f proc string)
+    (funcall f proc (xterm-color-filter string)))
+  (advice-add 'compilation-filter :around #'my/advice-compilation-filter))
 
 ;; (add-hook 'comint-preoutput-filter-functions 'xterm-color-filter)
 ;; (setq comint-output-filter-functions (remove 'ansi-color-process-output comint-output-filter-functions))
@@ -121,8 +111,10 @@
 (put 'scroll-left 'disabled nil)
 (put 'downcase-region 'disabled nil)
 
-(require 'uniquify)
-(require 'zoom-frm)
+;; zoom-frm, frame-cmds and frame-fns live in lisp/: MELPA dropped them
+(use-package zoom-frm
+  :ensure nil
+  :commands (zoom-frm-in zoom-frm-out zoom-frm-unzoom))
 
 ;; Override stale locks for desktop
 (defun emacs-process-p (pid)
@@ -181,6 +173,9 @@ Also returns nil if pid is nil."
   (shrink-window (- (window-height) 12))
   (shell))
 
+(use-package shell-toggle
+  :commands (shell-toggle shell-toggle-cd))
+
 (defun @small-shell-toggle ()
   (interactive)
   (shell-toggle nil)
@@ -204,27 +199,8 @@ Also returns nil if pid is nil."
   (shrink-window (- (window-height) 12))
   (eshell))
 
-(defun @helm-mu-completing-read (prompt
-                                    collection
-                                    &optional
-                                    predicate require-match
-                                    initial-input hist def
-                                    inherit-input-method)
-  (helm--completing-read-default prompt collection predicate t
-                                initial-input hist def
-                                inherit-input-method))
-(setq mu4e-completing-read-function '@helm-mu-completing-read)
-
-(add-hook 'write-file-hooks 'time-stamp)
+(add-hook 'before-save-hook 'time-stamp)
 (add-hook 'before-save-hook 'delete-trailing-whitespace)
-
-;;
-;; Update current list of installed packages
-;;
-(defun @dotfiles-save-installed-packages ()
-  (interactive)
-  (with-temp-file "~/dotfiles/emacs-installed-packages"
-    (print package-activated-list (current-buffer))))
 
 ;;
 ;; Show mode-line as inactive when no focus. Really helps when using

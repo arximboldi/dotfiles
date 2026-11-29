@@ -1,4 +1,4 @@
-;;; emacs config file -- Juan Pedro Bolívar Puente
+;;; emacs config file -- Juan Pedro Bolívar Puente  -*- lexical-binding: t; -*-
 
 (defun @toggle-fullscreen ()
   (interactive)
@@ -8,79 +8,38 @@
 ;;
 ;; Helm
 ;;
-(helm-mode 1)
-(global-set-key (kbd "M-x") 'helm-M-x)
-(global-set-key (kbd "M-y") 'helm-show-kill-ring)
-(global-set-key (kbd "C-x b") 'helm-mini)
-(global-set-key (kbd "C-x C-f") 'helm-find-files)
+(use-package helm
+  :demand t
+  :bind (("M-x"     . helm-M-x)
+         ("M-y"     . helm-show-kill-ring)
+         ("C-x b"   . helm-mini)
+         ("C-x C-f" . helm-find-files)
+         :map helm-map
+         ("<tab>" . helm-execute-persistent-action)
+         ("C-z"   . helm-select-action))
+  :config
+  (helm-mode 1))
 
-(define-key helm-map (kbd "<tab>") 'helm-execute-persistent-action)
-(define-key helm-map (kbd "C-z") 'helm-select-action)
+(use-package helm-xref
+  :demand t
+  :after helm)
 
-(require 'helm-xref)
 (which-key-mode)
-
-(require 'projectile)
-(projectile-mode 1)
-(setq projectile-completion-system 'helm)
-(helm-projectile-on)
-(define-key projectile-mode-map (kbd "C-c p s a") 'helm-projectile-ag)
-(define-key projectile-mode-map (kbd "C-c p s s") 'helm-projectile-grep)
-
-;;
-;; Email
-;;
-(global-unset-key (kbd "C-x m"))
-(global-set-key (kbd "C-c s") 'helm-notmuch)
-(global-set-key (kbd "C-x m m") '@email)
-(global-set-key (kbd "C-x m s") 'notmuch-search)
-(global-set-key (kbd "C-x m n") 'notmuch-mua-new-mail)
-(global-set-key (kbd "C-x m g") '@getmail)
-(define-key notmuch-show-mode-map (kbd "C-.") 'browse-url-at-point)
-
-(define-key notmuch-search-mode-map "S"
-  (lambda (&optional beg end)
-    "Mark thread as spam"
-    (interactive (notmuch-search-interactive-region))
-    (notmuch-search-tag (list "+spam" "-inbox") beg end)
-    (notmuch-search-next-thread)))
-
-(define-key notmuch-search-mode-map "f"
-  (lambda (&optional beg end)
-    "Mark thread as important"
-    (interactive (notmuch-search-interactive-region))
-    (notmuch-search-tag (list "+flagged") beg end)
-    (notmuch-search-next-thread)))
-
-(define-key notmuch-search-mode-map "v"
-  (lambda (&optional beg end)
-    "Mark thread as read"
-    (interactive (notmuch-search-interactive-region))
-    (notmuch-search-tag (list "-unread") beg end)
-    (notmuch-search-next-thread)))
-
-(define-key notmuch-search-mode-map "d"
-  (lambda (&optional beg end)
-    "Mark thread for deletion"
-    (interactive (notmuch-search-interactive-region))
-    (notmuch-search-tag (list "+deleted") beg end)
-    (notmuch-search-next-thread)))
-
-(define-key notmuch-message-mode-map
-  (kbd "C-c i") 'gnus-alias-use-identity)
 
 ;;
 ;; Multiple cursors
 ;;
-(global-set-key (kbd "C-s-c C-s-c") 'mc/edit-lines)
-(global-set-key (kbd "C->") 'mc/mark-next-like-this)
-(global-set-key (kbd "C-<") 'mc/mark-previous-like-this)
-(global-set-key (kbd "C-c C-<") 'mc/mark-all-like-this)
+(use-package multiple-cursors
+  :bind (("C-s-c C-s-c" . mc/edit-lines)
+         ("C->"         . mc/mark-next-like-this)
+         ("C-<"         . mc/mark-previous-like-this)
+         ("C-c C-<"     . mc/mark-all-like-this)))
 
 ;;
 ;; Git
 ;;
-(global-set-key (kbd "C-x g") 'magit-status)
+(use-package magit
+  :bind ("C-x g" . magit-status))
 
 ;;
 ;; Gtags
@@ -112,7 +71,9 @@
 (global-set-key [f8]    'compile)
 (global-set-key [f9]    'gdb)
 (global-set-key [C-f10] '@indent-buffer)
-(global-set-key [f12]   'zoom-window-zoom)
+
+(use-package zoom-window
+  :bind ([f12] . zoom-window-zoom))
 
 ;;(global-set-key (kbd "M-n") 'recompile)
 (global-set-key (kbd "M-n") 'compile)

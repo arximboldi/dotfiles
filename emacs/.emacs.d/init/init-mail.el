@@ -1,9 +1,39 @@
-;;; emacs config file -- Juan Pedro Bolívar Puente
+;;; emacs config file -- Juan Pedro Bolívar Puente  -*- lexical-binding: t; -*-
 
 (setq user-mail-address "juanpe@sinusoid.es"
       user-full-name "Juan Pedro Bolivar Puente")
 
-(require 'notmuch)
+(global-unset-key (kbd "C-x m"))
+
+(defun my/notmuch-search-tagger (doc tags)
+  "A command that applies TAGS to the threads at point, then moves on."
+  (lambda (&optional beg end)
+    (:documentation doc)
+    (interactive (notmuch-search-interactive-region))
+    (notmuch-search-tag tags beg end)
+    (notmuch-search-next-thread)))
+
+(use-package notmuch
+  :bind (("C-x m m" . @email)
+         ("C-x m s" . notmuch-search)
+         ("C-x m n" . notmuch-mua-new-mail)
+         ("C-x m g" . @getmail)
+         :map notmuch-show-mode-map
+         ("C-." . browse-url-at-point))
+  :config
+  (define-key notmuch-search-mode-map "S"
+    (my/notmuch-search-tagger "Mark thread as spam" '("+spam" "-inbox")))
+  (define-key notmuch-search-mode-map "f"
+    (my/notmuch-search-tagger "Mark thread as important" '("+flagged")))
+  (define-key notmuch-search-mode-map "v"
+    (my/notmuch-search-tagger "Mark thread as read" '("-unread")))
+  (define-key notmuch-search-mode-map "d"
+    (my/notmuch-search-tagger "Mark thread for deletion" '("+deleted")))
+  (define-key notmuch-message-mode-map
+    (kbd "C-c i") 'gnus-alias-use-identity))
+
+(use-package helm-notmuch
+  :bind ("C-c s" . helm-notmuch))
 
 
 (defun @getmail ()
@@ -81,6 +111,9 @@
         ;;("es.gnu"     ("any" "@es.gnu.org" both) "gnu")
         ))
 
+(use-package gnus-alias
+  :commands (gnus-alias-determine-identity gnus-alias-use-identity))
+
 (add-hook 'message-setup-hook 'gnus-alias-determine-identity)
 (add-hook 'message-setup-hook 'mml-secure-sign-pgpmime)
 
@@ -88,8 +121,6 @@
 (setq notmuch-poll-script "~/usr/bin/getmail")
 (setq notmuch-show-logo nil)
 (setq notmuch-search-oldest-first nil)
-
-(require 'sendmail)
 
 (setq sendmail-program "/run/current-system/sw/bin/msmtp"
       mail-specify-envelope-from t
@@ -101,9 +132,6 @@
 ;;
 ;; News reading
 ;;
-
-(require 'gnus)
-(require 'nnfolder)
 
 (setq gnus-select-method '(nntp "news.eternal-september.org"))
 ;;(setq gnus-select-method '(nntp "news.qwest.net"))
@@ -125,65 +153,8 @@
 (setq mail-source-directory "~/mail/")
 (setq nnfolder-directory "~/mail/archive")
 
-(setq elmo-archive-folder-path "~/mail"
-      elmo-localdir-folder-path "~/mail"
-      elmo-search-namazu-default-index-path "~/mail")
-
 (setq gnus-article-sort-functions
       '((not gnus-article-sort-by-date)
         (not gnus-article-sort-by-number)))
-
-;;
-;; Wanderlust
-;;
-
-(setq wl-message-ignored-field-list '("^.*:"))
-(setq wl-message-visible-field-list
-      '("^Newsgroups:"
-        "^Newsgroup:"
-        "^To:"
-        "^Cc:"
-        "^From:"
-        "^Subject:"
-        "^Date:"))
-(setq wl-summary-width 256)
-(defun @wl-summary-prepared-hook ()
-  (save-excursion
-    (wl-summary-rescan "number" t)))
-(add-hook 'wl-summary-prepared-hook '@wl-summary-prepared-hook)
-
-(require 'elmo)
-(require 'elmo-search)
-(or (assq 'notmuch-elmo elmo-search-engine-alist)
-      (elmo-search-register-engine
-       'notmuch-elmo 'local-file
-       :prog "notmuch"
-       :args '("search" "--output=files" "tag:elmo"
-               elmo-search-replace-single-quotes)
-       :charset 'utf-8))
-
-(setq elmo-folder-update-confirm nil
-      elmo-folder-update-threshold 5000
-      elmo-msgdb-directory "~/mail/elmo"
-      elmo-search-default-engine 'notmuch-elmo)
-(setq wl-prefetch-threshold 20000000
-      wl-quicksearch-folder "[]"
-      wl-score-files-directory "~/mail/elmo/"
-      wl-summary-line-format "%T %Y-%M-%D %h:%m %5(%C%)%t %18(%f%)  %s"
-      wl-summary-width 256
-      wl-default-spec ""
-      wl-highlight-highlight-citation-too t
-      wl-interactive-exit nil
-      wl-nntp-posting-server "news.gmane.org")
-
-;;
-;; Jabber
-;;
-
-(setq jabber-account-list
-      '(("magnicida@gmail.com"
-         (:network-server . "talk.google.com")
-         (:port . 443)
-         (:connection-type . ssl))))
 
 (provide 'init-mail)
