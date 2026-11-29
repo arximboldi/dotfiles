@@ -24,9 +24,7 @@ in
     clang-tools
     vscode
     vim
-    ((emacsPackagesFor emacs).emacsWithPackages (
-      epkgs: [ epkgs.treesit-grammars.with-all-grammars ]
-    ))
+    (import ../common/my-emacs.nix { inherit pkgs inputs; })
     stow
     # bash
     coreutils

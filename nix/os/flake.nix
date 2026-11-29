@@ -39,6 +39,10 @@
 
     ai-jail.url = "github:akitaonrails/ai-jail";
     ai-jail.inputs.nixpkgs.follows = "nixos-unstable";
+
+    # only for emacsWithPackagesFromUsePackage, see common/my-emacs.nix
+    emacs-overlay.url = "github:nix-community/emacs-overlay";
+    emacs-overlay.flake = false;
   };
 
   outputs = { self, nixos, nix-darwin, ... }@inputs: {

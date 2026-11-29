@@ -7,14 +7,11 @@ let
   };
 
   overlay = self: super: {
-    my-emacs = self.emacs-gtk.override {
-      withNativeCompilation = true;
-      withTreeSitter = true;
+    my-emacs = import ./my-emacs.nix {
+      pkgs = self;
+      inherit inputs;
+      package = self.emacs-pgtk;
     };
-
-    my-emacs-with-packages = (self.emacsPackagesFor self.my-emacs).emacsWithPackages (ps: with ps; [
-      treesit-grammars.with-all-grammars
-    ]);
 
     gg = self.rustPlatform.buildRustPackage (attrs: {
       pname = "gg";
@@ -53,10 +50,7 @@ in
   environment.systemPackages = with pkgs; [
     # editors
     zile
-    ((emacsPackagesFor emacs-pgtk).emacsWithPackages (
-      epkgs: [ epkgs.treesit-grammars.with-all-grammars ]
-    ))
-    # my-emacs-with-packages
+    my-emacs
     vscode
     zeal
     gedit
