@@ -74,7 +74,8 @@ let
 
     hyprland = unstable.hyprland;
 
-    gnome-calendar = pkgs-26_05.gnome-calendar;
+    # broken with python 3.14 in nixos-26.11 (and unstable)
+    mypaint = pkgs-26_05.mypaint;
   };
 
 in
@@ -145,9 +146,9 @@ in
     # ai stuff
     # unstable.aider-chat-full
 
-    gnomeExtensions.x11-gestures
+    # gnomeExtensions.x11-gestures # gone in nixos-26.11
     gnomeExtensions.tactile
-    gnomeExtensions.reorder-workspaces
+    # gnomeExtensions.reorder-workspaces # gone in nixos-26.11
     gnomeExtensions.syncthing-toggle
     gnomeExtensions.astra-monitor
     gnomeExtensions.xwayland-indicator
@@ -199,7 +200,7 @@ in
     krita
     inkscape
     # onlyoffice-desktopeditors
-    libreoffice-fresh
+    libreoffice
     onlyoffice-desktopeditors
     #wpsoffice
     #softmaker-office-nx
@@ -219,11 +220,11 @@ in
     kdePackages.kmag
     tuhi
     inklingreader
-    kdePackages.wacomtablet
+    # kdePackages.wacomtablet # removed in nixos-26.11 (X11 only)
     mypaint
     libwacom
     # libwacom-surface
-    kdePackages.wacomtablet
+    # kdePackages.wacomtablet # removed in nixos-26.11 (X11 only)
     # haskellPackages.wacom-daemon
     pantheon.switchboard
     pantheon.switchboard-plug-wacom
@@ -243,7 +244,7 @@ in
     mesa-demos
     htop
     ntfs3g
-    xorg.xkill
+    xkill
     appimage-run
     lsof
     #virtualbox
@@ -271,9 +272,9 @@ in
     numix-icon-theme
     numix-icon-theme-circle
     adementary-theme
-    lounge-gtk-theme
+    # lounge-gtk-theme # removed in nixos-26.11 (gtk2)
     yaru-remix-theme
-    stilo-themes
+    # stilo-themes # removed in nixos-26.11 (gtk2)
     # gradience
     themechanger
     adw-gtk3
@@ -311,7 +312,7 @@ in
     pwvucontrol
     qpwgraph
     # helvum
-    # crosspipe
+    crosspipe
     pamixer
     gnome-bluetooth
     libnotify
@@ -324,7 +325,7 @@ in
     # niri
     # xwayland-satellite
     hyprland
-    hyprpanel
+    # hyprpanel # archived in nixos-26.11; using dms
     hyprpaper
     hyprpicker
     hyprsunset
@@ -354,7 +355,7 @@ in
     wtype
     wmctrl
     # dunst
-    xorg.xhost
+    xhost
     xvkbd
     xbindkeys
     xautomation
@@ -385,9 +386,8 @@ in
     # nice shells
     # unstable.dms-shell
     inputs.dms.packages.${pkgs.stdenv.hostPlatform.system}.default
-    unstable.dgop
-    inputs.dms.packages.${pkgs.stdenv.hostPlatform.system}.quickshell
-    # unstable.quickshell
+    unstable.dux-gop
+    unstable.quickshell
     cava
     # matugen # causes generation of lots of files
     # quickshell
@@ -396,7 +396,7 @@ in
 
     # https://github.com/NixOS/nixpkgs/issues/43836#issuecomment-419217138
     hicolor-icon-theme
-    gnome-icon-theme
+    # gnome-icon-theme # removed in nixos-26.11 (gtk2)
   ];
 
   services.input-remapper.enable = true;
@@ -548,7 +548,7 @@ in
   security.pam.services.lightdm.enableGnomeKeyring = true;
   security.pam.services.gdm.enableGnomeKeyring = true;
   security.pam.services.sddm.enableGnomeKeyring = true;
-  services.dbus.packages = [ pkgs.gnome-keyring pkgs.gcr ];
+  services.dbus.packages = [ pkgs.gnome-keyring pkgs.gcr_3 ];
   services.gnome.gnome-keyring.enable = true;
 
   security.pam.u2f.enable = true;

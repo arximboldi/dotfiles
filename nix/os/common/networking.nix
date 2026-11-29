@@ -22,8 +22,11 @@
     nssmdns4 = true;
     # nssmdns6 = true;
     openFirewall = true;
-    publish.enable = true;
-    publish.userServices = true;
+    settings.publish = {
+      disable-publishing = false;
+      disable-user-service-publishing = false;
+      publish-addresses = true;
+    };
   };
 
   services.tailscale = {

@@ -23,7 +23,7 @@
 
   # https://nixos.wiki/wiki/Accelerated_Video_Playback
   hardware.graphics.extraPackages = with pkgs; [
-    libva intel-media-driver vaapiIntel libvdpau-va-gl vaapiVdpau # intel-ocl
+    libva intel-media-driver intel-vaapi-driver libvdpau-va-gl libva-vdpau-driver # intel-ocl
   ];
   # hardware.opengl.extraPackages32 = with pkgs.pkgsi686Linux; [ libva vaapiIntel libvdpau-va-gl vaapiVdpau ];
 

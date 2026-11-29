@@ -19,8 +19,8 @@ let
     gg = self.rustPlatform.buildRustPackage (attrs: {
       pname = "gg";
       version = "0.2.8";
-      nativeBuildInputs = [ self.perl ];
-      buildInputs = [ self.openssl ];
+      nativeBuildInputs = [ self.perl self.pkg-config ];
+      buildInputs = [ self.openssl self.libgit2 self.sqlite ];
       src = self.fetchFromGitHub {
         owner = "frankwiles";
         repo = "gg";
@@ -29,6 +29,15 @@ let
       };
       cargoHash = "sha256-Hu7IzMOt9lWE9SvS9NhyJOyH39urDs7Fcx7ZY3gYFL0=";
     });
+
+    pythonPackagesExtensions = super.pythonPackagesExtensions ++ [
+      (pyself: pysuper: {
+        # fails with git-annex 10.20260901 in nixos-26.11
+        git-annex-adapter = pysuper.git-annex-adapter.overridePythonAttrs (attrs: {
+          disabledTests = (attrs.disabledTests or [ ]) ++ [ "test_init_annex_raises" ];
+        });
+      })
+    ];
   };
 
 in
@@ -73,7 +82,7 @@ in
     hugo
     pandoc
     ispell
-    texlive.combined.scheme-medium
+    texliveMedium
     librsvg
 
     # profiling and debugging
@@ -91,7 +100,7 @@ in
     xsel
     jq
     # clipgrab
-    silver-searcher
+    silver-searcher-ng
     mmv
     magic-wormhole
     unzip
@@ -131,12 +140,12 @@ in
     rustfmt
 
     # nodePackages.standard
-    nodePackages.prettier
+    prettier
     cmake-format
     nixfmt
 
     # language support in emacs
-    tabnine
+    # tabnine # removed in nixos-26.11 (source unavailable)
     bear
     ycmd
 
@@ -165,8 +174,6 @@ in
   ];
 
   programs.wireshark.enable = true;
-
-  programs.adb.enable = true;
 
   # compiling remotely
   services.distccd = {

@@ -5,10 +5,6 @@ let
     system = pkgs.stdenv.hostPlatform.system;
     config = config.nixpkgs.config;
   };
-  pkgs-26_05 = import inputs.nixos-26_05 {
-    system = pkgs.stdenv.hostPlatform.system;
-    config = config.nixpkgs.config;
-  };
 
   # the main program I use with wine is Emule and it has been reported
   # to work better with Wine 6... with current wine it hangs/freezes
@@ -50,15 +46,16 @@ in
     zen-browser
 
     # communications
-    (pidgin.override {
-      plugins = [
-        pidginPackages.pidgin-otr
-        # purple-facebook
-        # purple-hangouts
-        # purple-matrix
-        # telegram-purple
-      ];
-    })
+    # removed in nixos-26.11 (gtk2)
+    # (pidgin.override {
+    #   plugins = [
+    #     pidginPackages.pidgin-otr
+    #     # purple-facebook
+    #     # purple-hangouts
+    #     # purple-matrix
+    #     # telegram-purple
+    #   ];
+    # })
     # station
     # franz
     # rambox
@@ -97,7 +94,7 @@ in
     # nixos-wine6.wine64Packages.stableFull
     # nixos-wine6.winetricks
     # wine-wayland.stableFull
-    pkgs-26_05.wineWow64Packages.stagingFull
-    pkgs-26_05.winetricks
+    wineWow64Packages.stagingFull
+    winetricks
   ];
 }

@@ -4,7 +4,7 @@
     protontricks
     steam
     steam-run
-    sidequest
+    # sidequest # insecure in nixos-26.11 (EOL electron 29)
     scrcpy
     gamescope
 
@@ -13,7 +13,7 @@
     quake3pointrelease
     quake3e
     openarena
-    superTuxKart
+    supertuxkart
     gnujump
     alephone-marathon
     alephone-durandal
