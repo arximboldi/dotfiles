@@ -178,6 +178,7 @@ in
     mpv
     mplayer
     vlc
+    jellyfin-desktop
     # audacious
     ffmpeg-full
     mkvtoolnix
