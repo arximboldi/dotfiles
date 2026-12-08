@@ -527,6 +527,26 @@
         "type": "github"
       }
     },
+    "nori": {
+      "inputs": {
+        "nixpkgs": [
+          "nixos-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796719598,
+        "narHash": "sha256-xPFl3Jr1o6Z1O4NDGgwLlJ1pO2TdBA74G00EHaiAHo4=",
+        "owner": "norifm",
+        "repo": "nori",
+        "rev": "83a467fed03e92d7aeb9a11cfe8dd672a21a9912",
+        "type": "github"
+      },
+      "original": {
+        "owner": "norifm",
+        "repo": "nori",
+        "type": "github"
+      }
+    },
     "pre-commit-hooks": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -566,6 +586,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixos-unstable": "nixos-unstable",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "nori": "nori",
         "ucodenix": "ucodenix",
         "zen-browser": "zen-browser"
       }

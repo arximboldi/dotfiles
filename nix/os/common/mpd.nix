@@ -90,6 +90,7 @@ in
 
     # clients
     cantata # qt 6
+    inputs.nori.packages.${pkgs.stdenv.hostPlatform.system}.nori-desktop
 
     amberol
     gapless
