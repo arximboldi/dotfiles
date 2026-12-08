@@ -92,6 +92,7 @@ in
     cantata # qt 6
     inputs.nori.packages.${pkgs.stdenv.hostPlatform.system}.nori-desktop
     inputs.nori.packages.${pkgs.stdenv.hostPlatform.system}.nori-cli
+    unstable.rufin
 
     amberol
     gapless
