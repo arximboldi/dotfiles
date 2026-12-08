@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Emacs Mail (client)
+Comment=Compose mailto: links in the running Emacs
+Exec=emacsclient --alternate-editor= --create-frame --eval "(message-mailto (pop server-eval-args-left))" %u
+Icon=emacs
+MimeType=x-scheme-handler/mailto;
+Categories=Network;Email;
+NoDisplay=true
+Terminal=false

@@ -1,0 +1,4 @@
+# Desktop-specific defaults: read before mimeapps.list, and apps never
+# rewrite this file, so it can live in dotfiles.
+[Default Applications]
+x-scheme-handler/mailto=emacsclient-mailto.desktop
