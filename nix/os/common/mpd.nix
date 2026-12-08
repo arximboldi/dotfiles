@@ -32,6 +32,25 @@ let
 
     cantata = inputs.cantata.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
+    # not in nixpkgs, upstream only ships electron bundles
+    beacon = let
+      pname = "beacon";
+      version = "1.15.0";
+      src = super.fetchurl {
+        url = "https://github.com/mihaitom/beacon/releases/download/v${version}/Beacon-linux-x86_64.AppImage";
+        hash = "sha256-0yoeGdFEHK4zIloxvoIFPdPc/H2m+C/vrAyDpN3r6Vk=";
+      };
+      contents = super.appimageTools.extractType2 { inherit pname version src; };
+    in super.appimageTools.wrapType2 {
+      inherit pname version src;
+      extraInstallCommands = ''
+        install -Dm444 ${contents}/beacon.desktop -t $out/share/applications
+        substituteInPlace $out/share/applications/beacon.desktop \
+          --replace-fail 'Exec=AppRun --no-sandbox' 'Exec=beacon'
+        cp -r ${contents}/usr/share/icons $out/share
+      '';
+    };
+
     cantata-latest = super.cantata.overrideAttrs (attrs: rec {
       version = "3.4.0";
       patches = [];
@@ -93,6 +112,7 @@ in
     inputs.nori.packages.${pkgs.stdenv.hostPlatform.system}.nori-desktop
     inputs.nori.packages.${pkgs.stdenv.hostPlatform.system}.nori-cli
     unstable.rufin
+    beacon
 
     amberol
     gapless
