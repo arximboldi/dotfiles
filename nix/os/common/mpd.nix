@@ -113,6 +113,7 @@ in
     inputs.nori.packages.${pkgs.stdenv.hostPlatform.system}.nori-cli
     unstable.rufin
     beacon
+    feishin
 
     amberol
     gapless
