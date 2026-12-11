@@ -10,6 +10,15 @@ let
     config = config.nixpkgs.config;
   };
 
+  # Keep notification popups aligned with windows when the bar has a
+  # negative bottomGap.  Upstream: duxlabs-dev/dux-shell (PR pending).
+  # The QML tree is copied in postInstall, so patch it there.
+  dms = inputs.dms.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+    postInstall = (old.postInstall or "") + ''
+      patch -p2 --no-backup-if-mismatch -d $out/share/quickshell/dms < ${./dms-popup-bottom-gap.patch}
+    '';
+  });
+
   arximboldi-overlay = self: super: {
     # fix broken for now
     dracula-icon-theme = super.dracula-icon-theme.overrideAttrs {
@@ -397,7 +406,7 @@ in
 
     # nice shells
     # unstable.dms-shell
-    inputs.dms.packages.${pkgs.stdenv.hostPlatform.system}.default
+    dms
     unstable.dux-gop
     unstable.quickshell
     cava
