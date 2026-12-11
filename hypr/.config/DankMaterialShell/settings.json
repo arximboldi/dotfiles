@@ -414,6 +414,7 @@
   "interfaceStyle": "expressive",
   "controlCenterTileColorMode": "primary",
   "radiusMode": "scale",
+  "hyprlandLayoutRadiusOverride": 12,
   "blurStrength": 0,
   "density": "comfortable"
 }

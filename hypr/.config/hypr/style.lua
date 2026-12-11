@@ -19,11 +19,12 @@ hl.config({
     },
 
     decoration = {
-        -- Matches DMS popouts, which sit flush on the window edge: their
-        -- corners are circular with radius 16, and the border is drawn
-        -- outside the rounding, so 14 + border_size 2 = 16.
-        rounding = 14,
-        rounding_power = 2,
+        -- DMS popouts sit flush on the window edge. The border is drawn
+        -- outside the rounding, and a circular 12px corner traces this
+        -- 10px power-3 corner plus the 2px border, so DMS settings.json
+        -- sets hyprlandLayoutRadiusOverride = 12. Change them together.
+        rounding = 10,
+        rounding_power = 3,
 
         -- Change transparency of focused and unfocused windows
         active_opacity = 1.0,
