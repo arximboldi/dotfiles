@@ -11,7 +11,7 @@ let
   };
 
   # Keep notifications and bar popouts aligned with windows when the bar has a
-  # negative bottomGap.  Upstream: duxlabs-dev/dux-shell (PR pending).
+  # negative bottomGap.  Upstream: duxlabs-dev/dux-shell#4600.
   # The QML tree is copied in postInstall, so patch it there.
   dms = inputs.dms.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
     postInstall = (old.postInstall or "") + ''
