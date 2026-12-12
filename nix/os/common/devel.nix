@@ -107,6 +107,7 @@ in
     gitFull
     git-cola
     gitg
+    tig
     gh
     gg
     git-annex
