@@ -106,6 +106,7 @@ in
     # version control
     gitFull
     git-cola
+    gitg
     gh
     gg
     git-annex
