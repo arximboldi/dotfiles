@@ -8,13 +8,13 @@
 ;; Setup desktop mode and notify the world when emacs is ready
 ;;
 
-(defun @-notify (msg)
+(defun @notify (msg)
   (when (not (eq system-type 'darwin))
     (start-process "notify" nil
                    "notify-send" "-t" "3000" "-i" "emacs" "emacs" msg)))
 
 (add-hook 'emacs-startup-hook
-          (lambda () (@-notify "ready!")))
+          (lambda () (@notify "ready!")))
 
 ;;
 ;; Term
@@ -234,7 +234,7 @@ Also returns nil if pid is nil."
   (let ((enable-local-variables :all))
     (hack-dir-local-variables-non-file-buffer)))
 
-(defmacro @-comment (&rest a))
+(defmacro @comment (&rest a))
 
 (defun @switch-theme ()
   (interactive)

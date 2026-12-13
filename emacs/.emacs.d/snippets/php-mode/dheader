@@ -2,7 +2,7 @@
 # --
 /**
  *  @file        `(file-name-nondirectory (buffer-file-name))`
- *  @author      `(@-author-name)` <`(@-author-email)`>
+ *  @author      `(@author-name)` <`(@author-email)`>
  *  @date        `(current-time-string)`
  *
  *  $1

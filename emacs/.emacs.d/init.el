@@ -4,13 +4,14 @@
 ;; Naming
 ;;
 ;; Everything this config defines is prefixed with `@', which keeps it
-;; apart from Emacs and the packages, and lists all of it on
-;; `apropos' / `describe-function' for "@":
+;; apart from Emacs and the packages, and lists all of it on `apropos'
+;; for "@".  `M-x @' still lists only the commands, since M-x shows
+;; nothing else.
 ;;
-;;   @foo    interactive commands, so `M-x @' lists exactly them
-;;   @-foo   other functions, macros and variables, used across the config
-;;   @--foo  internals of one feature: helpers, advice, hook functions
-;;           used only next to their definition
+;;   @foo    commands, functions, macros and variables meant to be used
+;;           from elsewhere: M-x, keys, snippets, other init files
+;;   @--foo  internals of one feature, of any kind: helpers, advice,
+;;           hook functions, used only next to their definition
 ;;
 ;; Files vendored in lisp/ keep their own names.
 ;;
@@ -31,8 +32,8 @@
 (remove-hook 'kill-buffer-query-functions
 	     'server-kill-buffer-query-function)
 
-(defun @-author-name  () "Juan Pedro Bolívar Puente")
-(defun @-author-email () "raskolnikov@es.gnu.org")
+(defun @author-name  () "Juan Pedro Bolívar Puente")
+(defun @author-email () "raskolnikov@es.gnu.org")
 
 (add-to-list 'load-path (locate-user-emacs-file "init"))
 (add-to-list 'load-path (locate-user-emacs-file "lisp"))
@@ -44,7 +45,7 @@
 ;; Packages
 ;;
 ;; Every package is declared with `use-package' next to its config.  On
-;; machines where Nix provides them (`@-nix-packages-p', set in
+;; machines where Nix provides them (`@nix-packages-p', set in
 ;; early-init.el) nothing gets installed; elsewhere package.el installs
 ;; whatever is missing on startup.
 ;;
@@ -62,15 +63,15 @@
 (setq package-archive-priorities
       '(("gnu" . 10) ("nongnu" . 5) ("melpa" . 0)))
 
-(defvar @-nix-packages-p nil)           ; when early-init.el is not linked yet
+(defvar @nix-packages-p nil)            ; when early-init.el is not linked yet
 
 (require 'use-package)
-(setq use-package-always-ensure (not @-nix-packages-p)
+(setq use-package-always-ensure (not @nix-packages-p)
       use-package-always-defer t)
 
 ;; The packages to keep are the ones declared with use-package: collect
 ;; them, and keep package.el from recording what it installs in custom.el.
-(defvar @-packages nil
+(defvar @packages nil
   "Packages that `use-package' declared, to keep on `@update-packages'.")
 
 (defun @--use-package-ensure (name args state &optional no-refresh)
@@ -79,7 +80,7 @@
                          ((consp ensure) (car ensure))
                          (t ensure))))
       (when package
-        (add-to-list '@-packages package))))
+        (add-to-list '@packages package))))
   (use-package-ensure-elpa name args state no-refresh))
 
 (setq use-package-ensure-function #'@--use-package-ensure)
@@ -91,11 +92,11 @@
 (defun @update-packages ()
   "Upgrade all packages, then remove those no use-package declares."
   (interactive)
-  (when @-nix-packages-p
+  (when @nix-packages-p
     (user-error "Nix provides the packages: update the flake in ~/dotfiles/nix/os"))
   (package-refresh-contents)
   (package-upgrade-all)
-  (setq package-selected-packages @-packages)
+  (setq package-selected-packages @packages)
   (package-autoremove))
 
 (setq custom-file (locate-user-emacs-file "custom.el"))

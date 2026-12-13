@@ -10,8 +10,8 @@
 ;; There package.el must not install anything, nor activate what it once
 ;; installed in ~/.emacs.d/elpa, which would shadow the Nix packages.
 ;; Everywhere else package.el installs them, see `init.el'.
-(defconst @-nix-packages-p (and (locate-library "nix-emacs-packages") t)
+(defconst @nix-packages-p (and (locate-library "nix-emacs-packages") t)
   "Non-nil when Nix provides the packages of this config.")
 
-(when @-nix-packages-p
+(when @nix-packages-p
   (setq package-user-dir (locate-user-emacs-file "elpa-nix")))

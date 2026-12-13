@@ -262,7 +262,7 @@
 ;; Gtags
 ;;
 
-(defun @-gtags-root-dir ()
+(defun @gtags-root-dir ()
   "Returns GTAGS root directory or nil if doesn't exist."
   (with-temp-buffer
     (if (zerop (call-process "global" nil t nil "-pr"))
@@ -275,7 +275,7 @@
   (call-process "global" nil nil nil "-u"))
 
 (defun @--gtags-update-hook ()
-  (when (@-gtags-root-dir)
+  (when (@gtags-root-dir)
     (@gtags-update)))
 
 ;; Not needed, ggtags takes care of this now...
