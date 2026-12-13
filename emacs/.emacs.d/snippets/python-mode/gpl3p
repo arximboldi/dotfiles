@@ -1,7 +1,7 @@
 #name : gpl notice with name
 # --
 #
-#  Copyright (C) `(format-time-string "%Y")` `(author-name)`
+#  Copyright (C) `(format-time-string "%Y")` `(@-author-name)`
 #  
 #  This file is part of ${1:name}.
 #

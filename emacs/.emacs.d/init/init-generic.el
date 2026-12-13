@@ -8,13 +8,13 @@
 ;; Setup desktop mode and notify the world when emacs is ready
 ;;
 
-(defun @notify (msg)
+(defun @-notify (msg)
   (when (not (eq system-type 'darwin))
     (start-process "notify" nil
                    "notify-send" "-t" "3000" "-i" "emacs" "emacs" msg)))
 
 (add-hook 'emacs-startup-hook
-          (lambda () (@notify "ready!")))
+          (lambda () (@-notify "ready!")))
 
 ;;
 ;; Term
@@ -56,9 +56,9 @@
               (setq font-lock-function (lambda (_) nil))
               (add-hook 'comint-preoutput-filter-functions 'xterm-color-filter nil t)))
   (setq compilation-environment '("TERM=xterm-256color"))
-  (defun my/advice-compilation-filter (f proc string)
+  (defun @--advice-compilation-filter (f proc string)
     (funcall f proc (xterm-color-filter string)))
-  (advice-add 'compilation-filter :around #'my/advice-compilation-filter))
+  (advice-add 'compilation-filter :around #'@--advice-compilation-filter))
 
 ;; (add-hook 'comint-preoutput-filter-functions 'xterm-color-filter)
 ;; (setq comint-output-filter-functions (remove 'ansi-color-process-output comint-output-filter-functions))
@@ -94,14 +94,14 @@
 ;; Fix emacs not finding commands in custom paths... this can happen
 ;; when running Emacs directly from a Gnome icon in NixOS, or when
 ;; running it in macOS, etc...
-(defun set-exec-path-from-shell-PATH ()
+(defun @--set-exec-path-from-shell-PATH ()
   (let* ((cmd (concat shell-file-name " -i -c 'echo -n $PATH' 2> /dev/null"))
          (path-from-shell (shell-command-to-string cmd)))
     (setenv "PATH" path-from-shell)
     (setq eshell-path-env path-from-shell) ; for eshell users
     (setq exec-path (split-string path-from-shell path-separator))))
 
-(when window-system (set-exec-path-from-shell-PATH))
+(when window-system (@--set-exec-path-from-shell-PATH))
 
 ;; Fix shit
 (defadvice compile (around use-bashrc activate)
@@ -117,7 +117,7 @@
   :commands (zoom-frm-in zoom-frm-out zoom-frm-unzoom))
 
 ;; Override stale locks for desktop
-(defun emacs-process-p (pid)
+(defun @--emacs-process-p (pid)
   "If pid is the process ID of an emacs process, return t, else nil.
 Also returns nil if pid is nil."
   (when pid
@@ -129,10 +129,10 @@ Also returns nil if pid is nil."
 
 (defadvice desktop-owner (after pry-from-cold-dead-hands activate)
   "Don't allow dead emacsen to own the desktop file."
-  (when (not (emacs-process-p ad-return-value))
+  (when (not (@--emacs-process-p ad-return-value))
     (setq ad-return-value nil)))
 
-(defun rename-current-file-or-buffer ()
+(defun @rename-current-file-or-buffer ()
   (interactive)
   (if (not (buffer-file-name))
       (call-interactively 'rename-buffer)
@@ -234,7 +234,7 @@ Also returns nil if pid is nil."
   (let ((enable-local-variables :all))
     (hack-dir-local-variables-non-file-buffer)))
 
-(defmacro comment (&rest a))
+(defmacro @-comment (&rest a))
 
 (defun @switch-theme ()
   (interactive)

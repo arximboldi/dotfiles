@@ -3,7 +3,7 @@
 # --
 #
 #  File:       `(file-name-nondirectory (buffer-file-name))`
-#  Author:     `(author-name)` <`(author-email)`>
+#  Author:     `(@-author-name)` <`(@-author-email)`>
 #  Date:       `(current-time-string)`
 #
 #  $1

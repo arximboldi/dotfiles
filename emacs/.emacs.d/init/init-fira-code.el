@@ -9,7 +9,7 @@
 
 ;; This works when using emacs --daemon + emacsclient
 
-(defconst @fira-code-font-lock-keywords-alist
+(defconst @--fira-code-font-lock-keywords-alist
   (mapcar (lambda (regex-char-pair)
             `(,(car regex-char-pair)
               (0 (prog1 ()
@@ -130,21 +130,21 @@
             ("[^\\+<>]\\(\\+\\)[^\\+<>]"   #Xe16d)
             ("[^\\*/<>]\\(\\*\\)[^\\*/<>]" #Xe16f))))
 
-(defun @load-fira-code-symbol ()
+(defun @--load-fira-code-symbol ()
   (when (member "Fira Code Symbol" (font-family-list))
     (set-fontset-font t '(#Xe100 . #Xe16f) "Fira Code Symbol")))
 
 (defun @setup-fira-code-symbol ()
   (interactive)
   (when (member "Fira Code Symbol" (font-family-list))
-    (font-lock-add-keywords nil @fira-code-font-lock-keywords-alist)))
+    (font-lock-add-keywords nil @--fira-code-font-lock-keywords-alist)))
 
-(@load-fira-code-symbol)
+(@--load-fira-code-symbol)
 
 (add-hook 'prog-mode-hook #'@setup-fira-code-symbol)
 (add-hook 'text-mode-hook #'@setup-fira-code-symbol)
 (add-hook 'c-mode-common-hook #'@setup-fira-code-symbol)
 (add-hook 'after-make-frame-functions
-          (lambda (frame) (@load-fira-code-symbol)))
+          (lambda (frame) (@--load-fira-code-symbol)))
 
 (provide 'init-fira-code)

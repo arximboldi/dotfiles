@@ -5,7 +5,7 @@
 
 (global-unset-key (kbd "C-x m"))
 
-(defun my/notmuch-search-tagger (doc tags)
+(defun @--notmuch-search-tagger (doc tags)
   "A command that applies TAGS to the threads at point, then moves on."
   (lambda (&optional beg end)
     (:documentation doc)
@@ -20,15 +20,15 @@
          ("C-." . browse-url-at-point))
   :config
   (define-key notmuch-search-mode-map "S"
-    (my/notmuch-search-tagger "Mark thread as spam" '("+spam" "-inbox")))
+    (@--notmuch-search-tagger "Mark thread as spam" '("+spam" "-inbox")))
   (define-key notmuch-search-mode-map "H"
-    (my/notmuch-search-tagger "Mark thread as not spam" '("-spam" "+inbox")))
+    (@--notmuch-search-tagger "Mark thread as not spam" '("-spam" "+inbox")))
   (define-key notmuch-search-mode-map "f"
-    (my/notmuch-search-tagger "Mark thread as important" '("+flagged")))
+    (@--notmuch-search-tagger "Mark thread as important" '("+flagged")))
   (define-key notmuch-search-mode-map "v"
-    (my/notmuch-search-tagger "Mark thread as read" '("-unread")))
+    (@--notmuch-search-tagger "Mark thread as read" '("-unread")))
   (define-key notmuch-search-mode-map "d"
-    (my/notmuch-search-tagger "Mark thread for deletion" '("+deleted")))
+    (@--notmuch-search-tagger "Mark thread for deletion" '("+deleted")))
   (define-key notmuch-message-mode-map
     (kbd "C-c i") 'gnus-alias-use-identity))
 
