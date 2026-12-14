@@ -12,3 +12,5 @@ GTAGS
 bash/.bash.d/saved
 /.claude/
 /.ai-jail
+
+**/.claude/settings.local.json
