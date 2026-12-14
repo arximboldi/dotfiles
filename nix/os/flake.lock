@@ -534,11 +534,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796814177,
-        "narHash": "sha256-J0+rSbKpnyBuw5QSGuhO/Tbz+SMckzy6txbcTLzm5pw=",
+        "lastModified": 1797265052,
+        "narHash": "sha256-1Qyk6d/5Ty4Dbx/kFbUcY+x6nC4ZKmeVz6uUK7PFI/g=",
         "owner": "norifm",
         "repo": "nori",
-        "rev": "a5af59003ada5f8f528e95d2869cca4a00e578e2",
+        "rev": "987c20fab2e157866e9f4800bc341497753e5a27",
         "type": "github"
       },
       "original": {
