@@ -108,6 +108,7 @@ in
     git-cola
     gitg
     tig
+    gittyup
     gh
     gg
     git-annex
