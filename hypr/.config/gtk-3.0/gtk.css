@@ -1,0 +1,7 @@
+/* gitg (GtkSourceView 4) paints the diff line-number gutter light at startup
+   under the Dracula theme; keep it dark. */
+textview border.left,
+textview border.right {
+  background-color: #21222c;
+  color: #6272a4;
+}
