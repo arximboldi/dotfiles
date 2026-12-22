@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Point the nori flake input at its newest stable release tag (vX.Y.Z,
+# skipping -beta and -nightly) and relock it.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+tag=$(git ls-remote --tags --refs https://github.com/norifm/nori 'v*' \
+  | sed 's|.*refs/tags/||' \
+  | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' \
+  | sort -V | tail -1)
+current=$(sed -n 's|.*nori.url = "github:norifm/nori/\([^"]*\)".*|\1|p' flake.nix)
+
+if [ "$tag" = "$current" ]; then
+  echo "nori already at $tag"
+  exit 0
+fi
+
+sed -i "s|nori.url = \"github:norifm/nori/$current\"|nori.url = \"github:norifm/nori/$tag\"|" flake.nix
+nix flake update nori
+echo "nori: $current -> $tag"

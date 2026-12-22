@@ -28,7 +28,7 @@
     mpd-sima-gui.url = "github:arximboldi/mpd-sima-gui";
     mpd-sima-gui.inputs.nixpkgs.follows = "nixos";
 
-    nori.url = "github:norifm/nori";
+    nori.url = "github:norifm/nori/v1.3.7"; # stable tags only; bump with nix/os/bump-nori
     nori.inputs.nixpkgs.follows = "nixos-unstable";
 
     media-logger.url = "github:arximboldi/media-logger";
