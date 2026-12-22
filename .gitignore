@@ -9,6 +9,13 @@ hypr/.config/hypr/local.lua
 hypr/.config/hypr/monitors.lua
 hypr/.config/hypr/monitors.conf
 hypr/.config/hypr/workspaces.conf
+ai/.codex/auth.*
+ai/.codex/config.toml
+ai/.codex/*.sqlite*
+ai/.codex/*.jsonl*
+ai/.codex/sessions/
+ai/.codex/shell_snapshots/
+ai/.codex/rules/default.rules
 ai/.config/herdr-app/*
 !ai/.config/herdr-app/settings.json
 !ai/.config/herdr-app/keys.json

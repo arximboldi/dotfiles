@@ -10,6 +10,21 @@ Here are some details about the provided configurations.
 
 Most configurations requires packages as installed in `nix/os`.
 
+codex
+-----
+
+Create the Codex home directory before stowing `ai` so Stow links individual
+files and keeps credentials and session data outside the repository.
+
+```sh
+mkdir -p ~/.codex
+stow ai
+```
+
+Codex reads `~/.codex/AGENTS.md` automatically. Run `codex --profile shared`
+to use the shared model and reasoning settings. Project trust stays in each
+machine's `~/.codex/config.toml`.
+
 nixos
 -----
 
