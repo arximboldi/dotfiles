@@ -434,6 +434,7 @@ in
     enableGhostscriptFonts = true;
     packages = with pkgs; [
       corefonts
+      vista-fonts
       inconsolata
       cantarell-fonts
       jetbrains-mono
